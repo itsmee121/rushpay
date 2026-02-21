@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>USDT Address Validator - Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .instructions {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .example-addresses {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .address-card {
+            border: 1px solid #ddd;
+            padding: 10px;
+            border-radius: 5px;
+            background: #f9f9f9;
+        }
+        .btn {
+            background: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .btn:hover {
+            background: #45a049;
+        }
+        .btn-secondary {
+            background: #2196F3;
+        }
+        .btn-secondary:hover {
+            background: #1e88e5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>USDT Address Validator - Setup Guide</h1>
+        
+        <div class="instructions">
+            <h3>How to Use This Validator</h3>
+            <ol>
+                <li>Add your company USDT addresses to the <code>config.json</code> file</li>
+                <li>Open <code>index.html</code> in a web browser</li>
+                <li>Enter a USDT address to check if it belongs to your company</li>
+                <li>See the validation result</li>
+            </ol>
+        </div>
+        
+        <h3>Test the Validator</h3>
+        <p>Click the buttons below to load example addresses and test the validator:</p>
+        
+        <div class="example-addresses">
+            <div class="address-card">
+                <strong>TRC20 (Tron) Address:</strong>
+                <p>TWGUQQApPEMVvdhk1EUqRZuVXGACR6y2MU</p>
+                <button class="btn" onclick="loadAddress('TWGUQQApPEMVvdhk1EUqRZuVXGACR6y2MU')">Load Address</button>
+            </div>
+            
+            <div class="address-card">
+                <strong>ERC20 (Ethereum) Address:</strong>
+                <p>0x742d35Cc6634C0532925a3b8D4C9db4C4C4C4C4C</p>
+                <button class="btn" onclick="loadAddress('0x742d35Cc6634C0532925a3b8D4C9db4C4C4C4C4C')">Load Address</button>
+            </div>
+            
+            <div class="address-card">
+                <strong>BEP20 (BSC) Address:</strong>
+                <p>0x1234567890123456789012345678901234567890</p>
+                <button class="btn" onclick="loadAddress('0x1234567890123456789012345678901234567890')">Load Address</button>
+            </div>
+            
+            <div class="address-card">
+                <strong>Random Address:</strong>
+                <p>TNonExistentAddressThatDoesNotExist12345678</p>
+                <button class="btn btn-secondary" onclick="loadAddress('TNonExistentAddressThatDoesNotExist12345678')">Load Address</button>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="index.html" class="btn" style="display: inline-block; text-decoration: none;">Go to Validator</a>
+        </div>
+    </div>
+
+    <script>
+        function loadAddress(address) {
+            // Store the address in localStorage to pass to the main validator
+            localStorage.setItem('preloadedAddress', address);
+            
+            // Navigate to the main validator page
+            window.location.href = 'index.html';
+        }
+        
+        // On the main validator page, you could preload the address like this:
+        window.onload = function() {
+            const preloadedAddress = localStorage.getItem('preloadedAddress');
+            if (preloadedAddress) {
+                document.getElementById('userAddress').value = preloadedAddress;
+                localStorage.removeItem('preloadedAddress'); // Clear after use
+            }
+        };
+    </script>
+</body>
+</html>

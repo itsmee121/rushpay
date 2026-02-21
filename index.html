@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rushpay | Premium USDT Address Validator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="header">
+        <div class="logo-container">
+            <h1 class="logo">RUSHPAY</h1>
+            <div class="tagline">Premium Digital Asset Solutions</div>
+        </div>
+        <nav class="navigation">
+            <a href="#home">Home</a>
+            <a href="#services">Services</a>
+            <a href="#security">Security</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </div>
+    
+    <div class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">Secure USDT Address Verification</h1>
+            <p class="hero-subtitle">Verify authentic transactions with our premium validation system</p>
+            
+            <div class="validator-container">
+                <div class="input-section">
+                    <form id="addressForm">
+                        <div class="input-group">
+                            <label for="userAddress">Enter USDT Address for Verification:</label>
+                            <input 
+                                type="text" 
+                                id="userAddress" 
+                                placeholder="e.g., 0x742d35Cc6634C0532925a3b8D4C9db4C4C4C4C4C" 
+                                required
+                            >
+                            <button type="submit" class="verify-btn">Verify Address</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="result" class="result hidden">
+                    <div class="result-content">
+                        <span id="resultIcon"></span>
+                        <h2 id="resultTitle"></h2>
+                        <p id="resultMessage"></p>
+                    </div>
+                </div>
+
+                <div class="security-features">
+                    <div class="feature">
+                        <div class="feature-icon">🔒</div>
+                        <div class="feature-text">
+                            <h4>Bank-Level Security</h4>
+                            <p>Enterprise-grade protection</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">⚡</div>
+                        <div class="feature-text">
+                            <h4>Instant Verification</h4>
+                            <p>Real-time validation</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">✅</div>
+                        <div class="feature-text">
+                            <h4>Verified Addresses</h4>
+                            <p>Trusted company accounts</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Rushpay</h3>
+                <p>Leading the future of digital finance with cutting-edge security solutions.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Security</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact Us</h4>
+                <p>secure@rushpay.com</p>
+                <p>+1 (555) 123-4567</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 Rushpay. All rights reserved. | Secure Digital Asset Solutions</p>
+        </div>
+    </div>
+
+    <script>
+    // Preload address from localStorage if available
+    window.onload = function() {
+        const preloadedAddress = localStorage.getItem('preloadedAddress');
+        if (preloadedAddress) {
+            document.getElementById('userAddress').value = preloadedAddress;
+            localStorage.removeItem('preloadedAddress'); // Clear after use
+        }
+    };
+</script>
+<script src="script.js"></script>
+</body>
+</html>
